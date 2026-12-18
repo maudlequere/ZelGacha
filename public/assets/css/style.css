@@ -1,0 +1,276 @@
+:root {
+  --bg-primary:#4A4334;
+  --bg-secondary: #5D7A5E;
+  --bg-elevated: #8B8579;
+
+  --text-primary: #000000;
+  --text-muted: #242423;
+
+  --accent: #4A4334;
+
+  --gold: #F3C55A;
+  --gold-metallic: linear-gradient(
+    135deg,
+    #B5892E 0%,
+    #F3C55A 45%,
+    #FCE39C 55%,
+    #C99A3B 100%
+  );
+  --silver-metallic: linear-gradient(
+    135deg,
+    #7A7E85 0%,
+    #C4C7CE 45%,
+    #F2F4F7 55%,
+    #8E9299 100%
+  );
+  --bronze-metallic: linear-gradient(
+    135deg,
+    #7A481D 0%,
+    #CD7F32 45%,
+    #E8A86B 55%,
+    #9C5D24 100%
+  );
+
+  --info: #6A85A0;
+  --success: #979D35;
+}
+
+/* general */
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    background-color: var(--bg-primary);
+}
+
+a {
+    color: black;
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--gold);
+}
+
+main {
+    background: var(--bg-elevated);
+    margin: auto 10rem;
+    text-align: center;
+    box-shadow: 0 0 20px var(--bg-secondary);
+}
+
+/* layout */
+.header_nav {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    background-color: var(--bg-secondary);
+}
+
+.nav_logo{
+    height: 4rem;
+    width: 8rem;
+}
+
+.nav_a {
+    text-align: center;
+}
+
+.nav_img {
+    color: var(--gold);
+    height: 3rem;
+    width: 3rem;
+}
+
+.footer_copyright {
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* card */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 2rem;
+    row-gap: 2rem;
+}
+
+.card {
+    height: 450px;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card {
+  height: 400px;
+  width: 300px;
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+    
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+
+.card_header {
+    padding: 0 5px;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+/*temporaire pour table_img_a*/
+.card_header_img, .table_img_a {
+    height: 2rem;
+    width: 2rem;
+}
+
+.card_img {
+    height: 160px;
+    width: 300px;
+    border: solid;
+}
+
+.card_content {
+    padding-top: 20px;
+    height: 100%;
+    width: 80%;
+}
+
+.card_footer {
+    display: flex;
+    justify-content: space-between;
+}
+
+.divine {
+    background: var(--gold-metallic);
+    border: solid red;
+}
+
+.legendaire {
+    background: var(--silver-metallic);
+    border : solid orange;
+}
+
+.commune {
+    background: var(--bronze-metallic);
+}
+
+
+/* booster */
+
+.boosters {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 2rem;
+    row-gap: 2rem;
+}
+
+.booster {
+    width: 320px;
+}
+
+.booster_img {
+    height: 450px;
+    width: 320px;
+}
+
+.booster_open_img {
+    height: 550px;
+    width: 420px;
+}
+
+.booster_img:hover, .booster_open_img:hover{
+    transform: translateY(-6px);
+}
+
+
+/* IA */
+/* Structure globale de la carte */
+
+/* En-tête (Nom + Points + Logo énergie) */
+.card_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.card_header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.card_header p {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #F3C55A;
+}
+
+.card_header_img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+/* Illustration principale */
+.card_img {
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid var(--border-subtle);
+  background-color: var(--bg-black);
+}
+
+/* Zone de description */
+.card_content {
+  background-color: rgba(74, 67, 52, 0.25);
+  border: 1px solid rgba(139, 133, 121, 0.2);
+  border-radius: 8px;
+  padding: 10px;
+  min-height: 75px;
+}
+
+.card_description {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #E2E5EC;
+}
+
+/* Pied de carte (Jeu + Numéro) */
+.card_footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 6px;
+  border-top: 1px solid rgba(139, 133, 121, 0.25);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.card_game,
+.card_number {
+  margin: 0;
+  font-weight: 600;
+}

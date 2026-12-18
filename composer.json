@@ -1,0 +1,13 @@
+{
+    "name": "app/zelgacha",
+    "description": "Projet PHP MVC zelgacha",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "require": {
+        "php": ">=8.1"
+    }
+}
