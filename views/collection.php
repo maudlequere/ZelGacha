@@ -41,6 +41,7 @@
         </div>
     </div>
 <?php endforeach ?>
+</div>
 <?php
     if (empty($cards)){
         if (isset($_SESSION['user_id'])){
@@ -52,9 +53,8 @@
         else {
             echo "<div class=\"collection_empty\">";
                 echo "<p> Vous n'êtes pas connecter </p>";
-                echo "<a href=\"?page=connexion\" class=\"collection_empty_a\">Se connecter / Créer un compte </a>";
+                echo "<a href=\"?page=connexion\" class=\"collection_empty_a\">Se connecter </a>";
             echo "</div>";
         }
     }
 ?>
-</div>

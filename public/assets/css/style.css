@@ -4,11 +4,12 @@
   --bg-elevated: #8B8579;
 
   --text-primary: #000000;
-  --text-muted: #242423;
+  --text-font-family: Palatino, Georgia,serif;
+  --titre-font-family:Copperplate,Palatino,Georgia,serif;
 
   --accent: #4A4334;
 
-  --gold: #F3C55A;
+  --gold: goldenrod;
   --gold-metallic: linear-gradient(
     135deg,
     #B5892E 0%,
@@ -16,6 +17,7 @@
     #FCE39C 55%,
     #C99A3B 100%
   );
+  --sivler: silver;
   --silver-metallic: linear-gradient(
     135deg,
     #7A7E85 0%,
@@ -23,6 +25,7 @@
     #F2F4F7 55%,
     #8E9299 100%
   );
+  --copper: #B87333;
   --bronze-metallic: linear-gradient(
     135deg,
     #7A481D 0%,
@@ -46,6 +49,8 @@ body{
 }
 
 a {
+    font-family: Papyrus,var(--text-font-family);
+    font-weight: bold;
     color: black;
     text-decoration: none;
 }
@@ -54,11 +59,59 @@ a:hover {
     color: var(--gold);
 }
 
+p{
+    font-family: var(--text-font-family);
+}
+
+h1{
+    font-family: Papyrus,var(--titre-font-family);
+    font-size: 3rem;
+}
+h2,h3 {
+    font-family: var(--titre-font-family);
+}
+
 main {
     background: var(--bg-elevated);
     margin: auto 10rem;
     text-align: center;
     box-shadow: 0 0 20px var(--bg-secondary);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    width: 100%;
+    max-width: 380px;
+    margin: 2rem auto;
+    padding: 1.75rem;
+}
+
+form label {
+    font-weight: 600;
+}
+
+form input {
+    margin-top: 10px;
+    padding: .7rem .8rem;
+    font: inherit;
+    background: transparent;
+    border: 1px solid var(--bg-secondary);
+    border-radius: 8px;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+form input:hover, form input:focus {
+  outline: none;
+  border-color: red;
+  background-color: var(--bg-secondary);
+}
+
+fieldset{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 /* layout */
@@ -132,41 +185,94 @@ main {
     justify-content: space-between;
 }
 
-/*temporaire pour table_img_a*/
+.card_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.card_header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.card_header p {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+.card_header_img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
 .card_header_img, .table_img_a {
     height: 2rem;
     width: 2rem;
 }
 
 .card_img {
-    height: 160px;
     width: 300px;
-    border: solid;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
 }
 
 .card_content {
-    padding-top: 20px;
+    background-color: var(--gold);
     height: 100%;
-    width: 80%;
+    padding: 10px;
+    width:103%;
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+}
+
+.card_description {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--text-primary);
 }
 
 .card_footer {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    padding-top: 6px;
+    border-top: 1px solid rgba(139, 133, 121, 0.25);
+    font-size: 0.75rem;
+    color: var(--text-primary);
+}
+
+.card_game,
+.card_number {
+  margin: 0;
+  font-weight: 600;
 }
 
 .divine {
     background: var(--gold-metallic);
-    border: solid red;
+    border: 2px solid var(--sivler);
 }
 
 .legendaire {
     background: var(--silver-metallic);
-    border : solid orange;
+    border : 2px solid var(--copper);
 }
 
 .commune {
     background: var(--bronze-metallic);
+    border: 2px solid var(--gold);
 }
 
 
@@ -174,7 +280,7 @@ main {
 
 .boosters {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     column-gap: 2rem;
     row-gap: 2rem;
 }
@@ -196,81 +302,61 @@ main {
 .booster_img:hover, .booster_open_img:hover{
     transform: translateY(-6px);
 }
-
-
-/* IA */
-/* Structure globale de la carte */
-
-/* En-tête (Nom + Points + Logo énergie) */
-.card_header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
+/* home */
+.home_content{
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
-.card_header h3 {
-  margin: 0;
-  font-size: 1.1rem;
-  font-weight: 700;
-  letter-spacing: 0.3px;
+.cards_home{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 10px auto;
 }
 
-.card_header p {
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: #F3C55A;
+.boosters_home{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 2rem;
+    row-gap: 2rem;
 }
 
-.card_header_img {
-  width: 22px;
-  height: 22px;
-  object-fit: contain;
+/* collection */
+.collection_empty{
+    display: flex;
+    flex-direction: column;
+    justify-items: center;
 }
 
-/* Illustration principale */
-.card_img {
-  width: 100%;
-  height: 185px;
-  object-fit: cover;
-  border-radius: 10px;
-  border: 2px solid var(--border-subtle);
-  background-color: var(--bg-black);
+/* admin */
+.table_cards, .table_users {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: .95rem;
+    border-radius: 10px;
+    overflow: hidden;
 }
 
-/* Zone de description */
-.card_content {
-  background-color: rgba(74, 67, 52, 0.25);
-  border: 1px solid rgba(139, 133, 121, 0.2);
-  border-radius: 8px;
-  padding: 10px;
-  min-height: 75px;
+.table_cards caption, .table_users caption {
+    padding: 1rem 1.25rem;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
 }
 
-.card_description {
-  margin: 0;
-  font-size: 0.85rem;
-  line-height: 1.45;
-  color: #E2E5EC;
+.table_cards th,
+.table_users th,
+.table_cards td,
+.table_users td {
+    border: 1px solid var(--bg-primary);
+    padding: .75rem 1rem;
+    text-align: left;
+    vertical-align: middle;
 }
 
-/* Pied de carte (Jeu + Numéro) */
-.card_footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 6px;
-  border-top: 1px solid rgba(139, 133, 121, 0.25);
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-.card_game,
-.card_number {
-  margin: 0;
-  font-weight: 600;
-}

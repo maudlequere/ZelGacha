@@ -2,7 +2,7 @@
 <?php 
     if (isset($_SESSION['user_id']) && $_SESSION['user_role']=="ADMIN"):
 ?>
-<a href="?page=admin&action=createCard">Créer une carte</a>
+<a href="?page=admin&action=createCard">Créer une carte </a>
 <table class="table_cards">
   <caption>Liste de toutes les cartes</caption>
   <thead>

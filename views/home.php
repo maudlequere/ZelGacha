@@ -17,7 +17,7 @@
             foreach($legendaryCards as $type => $cards):
                 echo '<h3> Les '.htmlspecialchars($type).' : <h3>';
                 echo '<div class='.$type.'>';
-                echo '<div class="cards">';
+                echo '<div class="cards_home">';
                 foreach($cards as $card):
                     $name = $card['card_name'];
                     $point = $card['card_point'];
@@ -54,10 +54,13 @@
                     </div>
                 </div>
                 <?php endforeach?>
+            </div>
+        </div>
             <?php endforeach ?> 
+  
     </div>
     <h2>Ouvre le booster de ton choix : </h2>
-    <div class="boosters">
+    <div class="boosters_home">
         <?php
             foreach ($boosters as $booster):
                 $image = $booster['booster_image'];
