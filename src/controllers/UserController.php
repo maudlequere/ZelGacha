@@ -34,10 +34,8 @@ class UserController
                 catch (Exception $e){
                     $error = $e->getMessage();
                 }
-                // if (isset($user) && password_verify($password,$user['password']))
-                if (isset($user) && $password == $user['user_password']){
+                if (isset($user) && password_verify($password,$user['user_password'])){
                     session_regenerate_id(true);
-                    var_dump("ça passe ici");
                     $_SESSION['user_id'] = $user['user_id'];
                     $_SESSION['user_username'] = $user['user_username'];
                     $_SESSION['user_email'] = $user['user_email'];
@@ -51,6 +49,20 @@ class UserController
             }
             return $this->renderer->render('authentification/login', compact('error'));
         }
+    }
+
+    public function create(): string
+    {
+        if ($_SERVER['REQUEST_METHOD']=="POST"){
+            $data = $_POST;
+            $user['user_email'] = $data['email'];
+            $user['user_username'] = $data['username'];
+            $user['user_password'] = $data['password'];
+            $this->user->createUser($user);
+            header('Location:?page=connexion');
+        }
+
+        return $this->renderer->render('authentification/create',[]);
     }
 
     public function disconnection(): void

@@ -1,6 +1,6 @@
 
 <?= $error ?? "" ?>
-<form action="?page=connexion" method="POST" class="form_connexion">
+<form action="?page=connexion" method="POST">
     <label for="email">Email : </label>    
     <input type="email" id="email" name="email" required>
 
@@ -9,3 +9,4 @@
 
     <button type="submit">Se connecter</button>
 </form>
+<a href="?page=creation">Se créer un compte</a>

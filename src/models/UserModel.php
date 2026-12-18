@@ -17,15 +17,19 @@ class UserModel
         $this->pdo = $pdo;
     }
 
-    // CRUD
-    // public function create(array $data): int
-    // {
-    //     try {
-    //         // TODO
-    //     } catch (PDOException $e) {
-    //         throw new Exception('Erreur dans le modèle : ' . $e->getMessage());
-    //     }
-    // }
+    public function createUser(array $data): void
+    {
+        try {
+            $data['user_password'] = password_hash($data['user_password'], PASSWORD_DEFAULT);
+            var_dump($data);
+            $sql = "INSERT INTO user (user_username, user_email, user_password) VALUES (:user_username, :user_email, :user_password)";
+            $userStmt = $this->pdo->prepare($sql);
+            $userStmt->execute($data);
+        } catch (PDOException $e) {
+            var_dump($e);
+            throw new Exception('Erreur dans le modèle : ' . $e->getMessage());
+        }
+    }
 
     public function getUsers(): array
     {

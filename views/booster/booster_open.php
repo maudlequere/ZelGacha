@@ -8,15 +8,16 @@
 <div class="booster_open">
     <h3><?= $name ?></h3>
     <form action="" method="POST">
-        <button id="btn_open"><img src="assets/img/<?= $image ?>" alt="booster <?= $name ?>" class="booster_open_img"></button>
+        <button class="btn_open"><img src="assets/img/<?= $image ?>" alt="booster <?= $name ?>" class="booster_open_img"></button>
     </form>
 </div>
 <?php
     endif;
     if ($cards):
-        echo '<a href="?page=collection&draw=true"> Continuer </a> ';
+        echo '<a href="?page=collection&draw=true"> Voir ma collection </a> ';
         echo "<h3>Voici les 5 cartes que tu obtiens !</h3>";
         echo "<a href=\"?page=collection&draw=true&replay=true\">Ouvrir un autre booster</a>";
+        echo "<div class=\"cards\">";
         foreach($cards as $card):
             $name = htmlspecialchars($card['card_name']);
             $point = htmlspecialchars($card['card_point']);
@@ -38,21 +39,22 @@
             else {
                 $unity = "multi";
             }
-    ?>
-    <div class="<?= $rarity ?> card">
-        <div class="card_header">
-            <h3><?= $name ?></h3>
-            <p><?= $unity ?> <?= $point ?><img src="<?= htmlspecialchars($images['logo']) ?>" class="card_header_img" alt="type energie"></p>
-        </div>
-        <img src="<?= htmlspecialchars($images['card']) ?>" class="card_img" alt="image carte">
-        <div class="card_content">
-            <p class="card_description"><?= $description ?></p>        
-        </div>
-        <div class="card_footer">
-            <p class="card_game"><?= $game ?></p>
-            <p class="card_number">- n°<?= $number ?></p>
-        </div>
-    </div> 
+        ?>
+        <div class="<?= $rarity ?> card">
+            <div class="card_header">
+                <h3><?= $name ?></h3>
+                <p><?= $unity ?> <?= $point ?><img src="<?= htmlspecialchars($images['logo']) ?>" class="card_header_img" alt="type energie"></p>
+            </div>
+            <img src="<?= htmlspecialchars($images['card']) ?>" class="card_img" alt="image carte">
+            <div class="card_content">
+                <p class="card_description"><?= $description ?></p>        
+            </div>
+            <div class="card_footer">
+                <p class="card_game"><?= $game ?></p>
+                <p class="card_number">- n°<?= $number ?></p>
+            </div>
+        </div> 
 <?php endforeach ;
+    echo "</div>";
 endif 
 ?>

@@ -38,6 +38,7 @@ try {
         'accueil' => $boosterController->index(),
         'wiki' => $cardController->wiki(),
         'connexion' => $userController->login(),
+        'creation' => $userController->create(),
         'deconnexion' => $userController->disconnection(),
         'collection' => $collectionController->collection(),
         'booster' => $boosterController->boosters(),

@@ -30,7 +30,7 @@
                 if (isset($_SESSION['user_id']) && $_SESSION['user_role']=="USER"){
                     echo "<a href=\"?page=deconnexion\" class=\"nav_a\" onclick=\"return confirm('Voulez-vous vous déconnecter ?')\">";
                     echo "<img src=\"https://cdn-icons-png.flaticon.com/128/17/17004.png\" class=\"nav_img\" alt=\"Compte personnel\">";
-                    echo "<br> Se déconnecter";
+                    echo "<br> Se déconnecter de ".$_SESSION['user_username'];
                     echo "</a>";
                 }
                 else if (isset($_SESSION['user_id'])&& $_SESSION['user_role']=="ADMIN"){
@@ -41,13 +41,13 @@
 
                     echo "<a href=\"?page=deconnexion\" class=\"nav_a\" onclick=\"return confirm('Voulez-vous vous déconnecter du compte ".$_SESSION['user_username']."?')\"";
                     echo "<img src=\"https://cdn-icons-png.flaticon.com/128/3934/3934107.png\" class=\"nav_img\" alt=\"Compte personnel\">";
-                    echo "<br> Se déconnecter";
+                    echo "<br> Se déconnecter de ".$_SESSION['user_username'];
                     echo "</a>";
                 }
                 else {
                     echo "<a href=\"?page=connexion\" class=\"nav_a\">";
                     echo "<img src=\"https://cdn-icons-png.flaticon.com/128/17/17004.png\" class=\"nav_img\" alt=\"Compte personnel\">";
-                    echo "<br> Se connecter";
+                    echo "<br> Se connecter / Créer compte";
                     echo "</a>";
                 }
             ?>

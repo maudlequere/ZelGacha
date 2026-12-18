@@ -1,4 +1,4 @@
-<h1>Wiki : </h1>
+<h1>Wiki </h1>
 <p class="legend_page">Quel sera la prochaine carte que tu auras ?</p>
 <div class="cards">
 <?php
